@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summer · Seasons Theater</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/summer.css">
+</head>
+<body class="summer">
+    <main class="theater">
+        <div class="stage">
+            <!-- BACK (shared) -->
+            <div class="sky"></div>
+            <div class="stars"></div>
+            <div class="sun" data-interactive></div>
+            <div class="moon">
+                <div class="eye"><div class="pupil"></div></div>
+                <div class="eye"><div class="pupil"></div></div>
+            </div>
+
+            <!-- MIDDLE: summer scenery — placeholders -->
+            <div class="balloon" data-interactive>
+                <div class="envelope"></div>
+                <div class="basket"></div>
+            </div>
+            <div class="beam"></div>
+            <div class="lighthouse"></div>
+
+            <!-- paper sea: three wave strips that bob -->
+            <div class="wave wave-back"></div>
+            <div class="boat" data-interactive>
+                <div class="sail"></div>
+                <div class="hull"></div>
+            </div>
+            <div class="wave wave-mid"></div>
+            <div class="wave wave-front"></div>
+        </div>
+
+        <div class="curtain curtain-left"></div>
+        <div class="curtain curtain-right"></div>
+        <div class="valance"></div>
+    </main>
+
+    <button class="ticket" id="back">← lobby</button>
+
+    <script src="js/theater.js"></script>
+    <script src="js/summer.js"></script>
+</body>
+</html>

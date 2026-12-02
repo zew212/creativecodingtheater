@@ -1,0 +1,96 @@
+/* WINTER — colors + placeholder shapes */
+
+body.winter {
+  --day-top: #bcd6ea;     --day-bottom: #eef3f6;
+  --sunset-top: #b98bb0;  --sunset-bottom: #f2c6b4;
+  --night-top: #0d1430;   --night-bottom: #2c3d6b;
+  --sunrise-top: #c3c3e6; --sunrise-bottom: #f7dcd6;
+  --floor: #dfe8ef;
+  --frame: #9fb4c8;
+}
+
+.snowbank { position: absolute; border-radius: 50% 50% 0 0; background: #f4f8fb; }
+.snowbank-back  { left: -10%; right: -10%; height: 30%; bottom: 6%; background: #e3ecf3; z-index: 3; }
+.snowbank-front { left: -20%; width: 70%; height: 16%; bottom: 6%; z-index: 5; }
+
+.pine {
+  position: absolute;
+  bottom: 12%;
+  width: 7%; height: 28%;
+  background: #2f5a4a;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  z-index: 4;
+}
+
+/* cabin — windows glow at night; click toggles the lights */
+.cabin {
+  position: absolute;
+  left: 56%; bottom: 12%;
+  width: 16%; height: 20%;
+  background: #7b4a33;
+  z-index: 4;
+}
+.cabin .roof {
+  position: absolute;
+  left: -12%; right: -12%; bottom: 100%;
+  height: 70%;
+  background: #f4f8fb;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.cabin .window {
+  position: absolute;
+  top: 30%;
+  width: 22%; height: 35%;
+  background: #3a2a24;
+  transition: background 1s, box-shadow 1s;
+}
+.cabin .w1 { left: 15%; }
+.cabin .w2 { right: 15%; }
+body[data-phase="night"] .cabin:not(.lights-off) .window,
+body[data-phase="sunset"] .cabin:not(.lights-off) .window {
+  background: #ffd56b;
+  box-shadow: 0 0 20px #ffcc55;
+}
+
+/* snowman — click: hat hops */
+.snowman {
+  position: absolute;
+  left: 28%; bottom: 9%;
+  width: 7%; height: 30%;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.snowman .ball { background: #fff; border-radius: 50%; border: 2px solid #c9d6e0; margin-top: -8%; }
+.snowman .head   { width: 50%; aspect-ratio: 1; }
+.snowman .middle { width: 72%; aspect-ratio: 1; }
+.snowman .base   { width: 100%; aspect-ratio: 1; }
+.snowman .hat {
+  width: 40%; height: 14%;
+  background: var(--ink);
+  border-bottom: 4px solid var(--ink);
+  margin-bottom: 4%;
+  position: relative;
+  z-index: 1;
+}
+.snowman.hop .hat { animation: hop 0.8s ease-out; }
+@keyframes hop {
+  40% { transform: translateY(-120%) rotate(-25deg); }
+  100% { transform: none; }
+}
+
+/* falling snow (winter.js makes these) */
+.flake {
+  position: absolute;
+  top: -2%;
+  width: 0.6%;
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 8;
+  pointer-events: none;
+  animation: snow linear forwards;
+}
+@keyframes snow { to { transform: translate(var(--drift), var(--fall)); } }

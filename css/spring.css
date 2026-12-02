@@ -1,0 +1,60 @@
+/* SPRING — colors + placeholder shapes */
+
+body.spring {
+  --day-top: #bfe0d9;     --day-bottom: #f7ead8;
+  --sunset-top: #e7a0b0;  --sunset-bottom: #f8d7a8;
+  --night-top: #1b2244;   --night-bottom: #4c4a7a;
+  --sunrise-top: #d8c3e6; --sunrise-bottom: #fbd9d2;
+  --floor: #6f8f55;
+  --frame: #d9a5ad;
+}
+
+.hill { position: absolute; border-radius: 50% 50% 0 0; z-index: 3; }
+.hill-back  { left: -15%; right: 20%; height: 38%; bottom: 6%; background: #a9cc8f; }
+.hill-front { left: 30%; right: -20%; height: 26%; bottom: 6%; background: #8bb873; z-index: 4; }
+
+/* flower — closed bud until clicked, then petals open */
+.flower {
+  position: absolute;
+  bottom: 9%;
+  width: 6%; height: 22%;
+  z-index: 7;
+  --petal: #f6efa0;
+}
+.flower.pink { --petal: #f3a6b8; }
+
+.flower .stem {
+  position: absolute;
+  left: 46%; bottom: 0;
+  width: 8%; height: 75%;
+  background: #4f7d3f;
+}
+.flower .head {
+  position: absolute;
+  top: 0; left: 50%;
+  width: 100%;
+  aspect-ratio: 1;
+  translate: -50% -25%;
+}
+.flower .petal {
+  position: absolute;
+  left: 36%; top: 0;
+  width: 28%; height: 50%;
+  background: var(--petal);
+  border-radius: 50%;
+  transform-origin: 50% 100%;            /* petals pivot from the center */
+  transform: rotate(var(--r)) scaleY(0.3) scaleX(0.6); /* closed bud */
+  transition: transform 0.9s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.flower.bloom .petal { transform: rotate(var(--r)) scaleY(1) scaleX(1); }
+
+.flower .center {
+  position: absolute;
+  left: 38%; top: 38%;
+  width: 24%;
+  aspect-ratio: 1;
+  background: #6f9b4f;           /* green bud... */
+  border-radius: 50%;
+  transition: background 0.6s;
+}
+.flower.bloom .center { background: #f2b84b; } /* ...turns yellow when open */

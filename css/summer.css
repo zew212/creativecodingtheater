@@ -1,0 +1,90 @@
+/* SUMMER — colors + placeholder shapes */
+
+body.summer {
+  --day-top: #8fd0e3;     --day-bottom: #f6ecc4;
+  --sunset-top: #e8806a;  --sunset-bottom: #f8c46e;
+  --night-top: #0b1a3a;   --night-bottom: #23466e;
+  --sunrise-top: #b7c4e8; --sunrise-bottom: #fcd5b0;
+  --frame: #6fa9b8;
+}
+
+/* paper waves — each strip bobs at its own pace, like a toy theater */
+.wave {
+  position: absolute;
+  left: -5%; right: -5%;
+  border-radius: 45% 45% 0 0 / 30% 30% 0 0;
+  animation: bob 3s ease-in-out infinite;
+}
+.wave-back  { bottom: 14%; height: 20%; background: #5a9fbf; z-index: 4; animation-delay: -1s; }
+.wave-mid   { bottom: 6%;  height: 16%; background: #3f83a8; z-index: 6; animation-delay: -2s; }
+.wave-front { bottom: -4%; height: 14%; background: #2c6a8f; z-index: 8; }
+@keyframes bob { 50% { translate: 0 6%; } }
+
+/* sailboat — drag it left/right (summer.js) */
+.boat {
+  position: absolute;
+  left: 40%; bottom: 25%;
+  width: 10%; height: 18%;
+  z-index: 5;
+  animation: bob 3s ease-in-out infinite -1.5s;
+  touch-action: none; /* lets dragging work on phones */
+}
+.boat .sail {
+  position: absolute;
+  left: 30%; bottom: 25%;
+  width: 45%; height: 75%;
+  background: #fbf6ea;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.boat .hull {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 25%;
+  background: #8a4b2f;
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+}
+.boat.dragging { cursor: grabbing; }
+
+/* hot-air balloon — click: rises, drifts off, floats back */
+.balloon {
+  position: absolute;
+  left: 70%; top: 18%;
+  width: 7%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.balloon .envelope { width: 100%; aspect-ratio: 0.85; background: #e9a24a; border-radius: 50% 50% 45% 45%; }
+.balloon .basket   { width: 30%; aspect-ratio: 1.3; background: #7a4e2d; margin-top: 18%; }
+.balloon.fly { animation: fly 6s ease-in-out; }
+@keyframes fly {
+  45% { translate: -60% -260%; }
+  55% { translate: -60% -260%; }
+}
+
+/* lighthouse + beam that sweeps at night */
+.lighthouse {
+  position: absolute;
+  left: 8%; bottom: 26%;
+  width: 4.5%; height: 34%;
+  background: repeating-linear-gradient(#f3efe6 0 20%, #c8443c 20% 40%);
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+.beam {
+  position: absolute;
+  left: 10.2%; bottom: 55%;
+  width: 45%; height: 8%;
+  background: linear-gradient(90deg, rgba(255, 240, 170, 0.85), transparent);
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+  transform-origin: 0 50%;
+  opacity: var(--night, 0);
+  animation: sweep 6s ease-in-out infinite alternate;
+  z-index: 3;
+  pointer-events: none;
+}
+@keyframes sweep {
+  from { rotate: -25deg; }
+  to   { rotate: 20deg; }
+}

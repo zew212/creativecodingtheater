@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring · Seasons Theater</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/spring.css">
+</head>
+<body class="spring">
+    <main class="theater">
+        <div class="stage">
+            <!-- BACK (shared) -->
+            <div class="sky"></div>
+            <div class="stars"></div>
+            <div class="sun" data-interactive></div>
+            <div class="moon">
+                <div class="eye"><div class="pupil"></div></div>
+                <div class="eye"><div class="pupil"></div></div>
+            </div>
+
+            <!-- MIDDLE: spring scenery — placeholders -->
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+
+            <!-- flowers: click to bloom. Petals are added by spring.js.
+                 Move them around with left / height. -->
+            <div class="flower" data-interactive style="left: 18%;"></div>
+            <div class="flower" data-interactive style="left: 32%; height: 26%;"></div>
+            <div class="flower" data-interactive style="left: 58%; height: 18%;"></div>
+            <div class="flower pink" data-interactive style="left: 72%; height: 24%;"></div>
+
+            <!-- FRONT -->
+            <div class="floor"></div>
+        </div>
+
+        <div class="curtain curtain-left"></div>
+        <div class="curtain curtain-right"></div>
+        <div class="valance"></div>
+    </main>
+
+    <button class="ticket" id="back">← lobby</button>
+
+    <script src="js/theater.js"></script>
+    <script src="js/spring.js"></script>
+</body>
+</html>

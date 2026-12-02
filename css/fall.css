@@ -1,0 +1,71 @@
+/* FALL — colors + placeholder shapes. Replace shapes with your drawings. */
+
+body.fall {
+  --day-top: #a9d3d9;     --day-bottom: #f3e2c0;
+  --sunset-top: #d9715a;  --sunset-bottom: #f5b66a;
+  --night-top: #1d1637;   --night-bottom: #4a2f4f;
+  --sunrise-top: #c9a3b8; --sunrise-bottom: #f6caa0;
+  --floor: #7a4e2d;
+  --frame: #b9804a;
+}
+
+/* paper hills */
+.hill { position: absolute; border-radius: 50% 50% 0 0; z-index: 3; }
+.hill-back  { left: -10%; width: 70%; height: 42%; bottom: 6%; background: #c8834a; }
+.hill-mid   { right: -15%; width: 80%; height: 36%; bottom: 6%; background: #a8603a; }
+.hill-front { left: 15%; width: 95%; height: 20%; bottom: 6%; background: #8c4a2c; z-index: 5; }
+
+/* maple tree — click: shakes + leaves fall (fall.js) */
+.tree {
+  position: absolute;
+  left: 14%; bottom: 9%;
+  width: 20%; height: 58%;
+  z-index: 4;
+  transform-origin: 50% 100%;
+}
+.tree .trunk  { position: absolute; left: 45%; bottom: 0; width: 10%; height: 55%; background: #5a3620; }
+.tree .canopy { position: absolute; top: 0; left: 0; width: 100%; height: 65%; background: #d9682f; border-radius: 50%; }
+.tree.shake { animation: shake 0.5s; }
+@keyframes shake {
+  25% { rotate: -3deg; }
+  50% { rotate: 3deg; }
+  75% { rotate: -2deg; }
+}
+
+.leaf {
+  position: absolute;
+  width: 1.4%;
+  aspect-ratio: 1;
+  background: #e8873a;
+  border-radius: 0 60% 0 60%;
+  z-index: 7;
+  pointer-events: none;
+  animation: leaf-fall 3s ease-in forwards;
+}
+@keyframes leaf-fall {
+  to { transform: translate(var(--drift), var(--fall)) rotate(540deg); opacity: 0; }
+}
+
+/* pumpkin — face glows at night, click = flicker */
+.pumpkin {
+  position: absolute;
+  left: 62%; bottom: 8%;
+  width: 9%;
+  aspect-ratio: 1.25;
+  background: #e07a26;
+  border-radius: 45%;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pumpkin .face {
+  font-size: 1.6cqw;
+  line-height: 1.1;
+  text-align: center;
+  color: #ffd25e;
+  opacity: var(--night, 0);
+  text-shadow: 0 0 8px #ffb347;
+}
+.pumpkin.flicker .face { animation: flicker 0.15s 6 alternate; }
+@keyframes flicker { to { opacity: 0.2; } }

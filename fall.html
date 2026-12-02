@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fall · Seasons Theater</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fall.css">
+</head>
+<body class="fall">
+    <main class="theater">
+        <div class="stage">
+            <!-- BACK: sky, stars, sun, moon (shared, controlled by theater.js) -->
+            <div class="sky"></div>
+            <div class="stars"></div>
+            <div class="sun" data-interactive></div>
+            <div class="moon">
+                <div class="eye"><div class="pupil"></div></div>
+                <div class="eye"><div class="pupil"></div></div>
+            </div>
+
+            <!-- MIDDLE: fall scenery — swap these placeholder shapes for your drawings -->
+            <div class="hill hill-back"></div>
+            <div class="hill hill-mid"></div>
+            <div class="tree" data-interactive>
+                <div class="trunk"></div>
+                <div class="canopy"></div>
+            </div>
+            <div class="hill hill-front"></div>
+            <div class="pumpkin" data-interactive>
+                <div class="face">▲ ▲<br>◡</div>
+            </div>
+
+            <!-- FRONT -->
+            <div class="floor"></div>
+        </div>
+
+        <!-- CURTAINS (shared) -->
+        <div class="curtain curtain-left"></div>
+        <div class="curtain curtain-right"></div>
+        <div class="valance"></div>
+    </main>
+
+    <button class="ticket" id="back">← lobby</button>
+
+    <script src="js/theater.js"></script>
+    <script src="js/fall.js"></script>
+</body>
+</html>
