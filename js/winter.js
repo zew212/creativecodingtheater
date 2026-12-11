@@ -135,7 +135,7 @@ function crossing(p1, p2, a, b) {
   return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? u : null;
 }
 
-function brushStrings(p1, p2) {
+function brushStrings(p1, p2) { //p1 is where the cursor was a moment ago and p2 is where it is now
   stars.forEach((s) => {
     if (!s.ends || s === held) return;
     const [a, b] = s.ends;
@@ -143,8 +143,8 @@ function brushStrings(p1, p2) {
     if (u === null) return;
     // which way is "sideways" for this string, and how fast was the cursor going that way?
     const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-    const nx = -(b.y - a.y) / len, ny = (b.x - a.x) / len;
-    const push = (p2.x - p1.x) * nx + (p2.y - p1.y) * ny;
+    const nx = -(b.y - a.y) / len, ny = (b.x - a.x) / len; 
+    const push = (p2.x - p1.x) * nx + (p2.y - p1.y) * ny; 
     s.bendAt = Math.min(0.9, Math.max(0.1, u));
     s.bendSpeed += push * FEEL.brush;
     s.speed.x += (p2.x - p1.x) * FEEL.nudge * u; // the star sways a little too
@@ -177,7 +177,7 @@ function letGo() {
 scene.addEventListener("pointerup", letGo);
 scene.addEventListener("pointercancel", letGo);
 
-/* ---------- easing for the intro drop ----------
+/*  easing for the intro drop 
    0 -> 1, overshooting slightly before landing on 1 (bounce = how much) */
 function easeOutBack(t, bounce) {
   const c = bounce + 1;

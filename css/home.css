@@ -70,14 +70,16 @@ body.home {
   translate: -50% 0;
   margin: 0;
   z-index: 20;                 /* above the frame */
-  white-space: nowrap;
+  white-space: nowrap; /* prevent text from wrapping */
   font-family: "Bookish", Georgia, "Times New Roman", serif;
-  font-size: clamp(16px, 2.47vw, 48px);
+  font-size: clamp(16px, 2.47vw, 48px); /* responsive font size */
   color: #ffffff;
   pointer-events: none;
   /* stay for 4s, then fade out over 1.5s and stay hidden */
   animation: hint-fade 1.5s ease 4s forwards;
 }
+
+/* text/hint fade out */
 @keyframes hint-fade {
   to { opacity: 0; }
 }
