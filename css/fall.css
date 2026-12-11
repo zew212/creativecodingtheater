@@ -1,0 +1,109 @@
+
+
+.border {
+  position: fixed;
+  inset: -6px;                 /* a few px past the edges so no gap shows */
+  width: calc(100% + 12px); /* stretches to whatever shape the window is */
+  height: calc(100% + 12px);
+  object-fit: fill;
+  pointer-events: none;   /* clicks go through to the scene underneath */
+  z-index: 1000;          /* on top of everything */
+
+  /* make the navy paper a deeper black:
+     brightness: lower = darker (1 = original, 0 = pure black)
+     saturate:   lower = less blue tint (1 = original, 0 = no color) */
+  filter: brightness(0.4) saturate(0.2);
+}
+
+body.fall {
+  margin: 0;
+  overflow: hidden; /* no scrolling */
+}
+
+.fall-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #2a3330;   /* flat gray background (for now) */
+}
+
+.fall-scene img {
+  position: absolute;
+  display: block;
+}
+
+.sky {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the whole scene can be clicked to change the sky */
+.fall-scene { cursor: pointer; }
+.waves-back {            /* grey strip, behind the boat */
+  left: -16.7%; top: 3%;   /* moved down 3% so no background shows below it */
+  width: 127.8%; height: 144.9%;
+  object-fit: fill;
+}
+.waves-front {           /* blue curly waves, in front of the boat */
+  left: -21.9%; top: 7.4%;
+  width: 136.0%; height: 99.0%;
+  object-fit: fill;
+}
+
+/* the boat keeps its shape, but is sized by the window's HEIGHT
+   (like the waves), so it always sits in the water whatever the window shape.
+   left: 45.3% = where the middle of the boat is in Figma
+   translate -56.1% = shifts the image so its boat (not the empty space
+   around it) lines up with that spot */
+.boat {
+  top: 10.6%;
+  height: 104.4%;
+  width: auto;
+  left: 45.3%;
+  translate: -56.1% 0;
+}
+
+
+/* MOVING WAVES */
+.fall-scene .waves-back {
+  animation:
+    wave-sway-back 6s ease-in-out infinite alternate, /* side to side */
+    wave-bob-back 3.5s ease-in-out infinite alternate; /* up and down */
+}
+.fall-scene .waves-front {
+  animation:
+    wave-sway-front 5s ease-in-out infinite alternate,
+    wave-bob-front 3s ease-in-out infinite alternate;
+}
+
+/* side to side (vw = % of window width; the waves are wider than
+   the window, so their ends never show) */
+@keyframes wave-sway-back  { from { translate: -2vw 0; }   to { translate: 2vw 0; } }
+@keyframes wave-sway-front { from { translate: 2.5vw 0; }  to { translate: -2.5vw 0; } }
+
+/* up and down */
+@keyframes wave-bob-back  { from { top: 3%; }   to { top: 5%; } }
+@keyframes wave-bob-front { from { top: 7.4%; } to { top: 5.9%; } }
+
+/* the boat riding the waves 
+   - bob: same 3s timing as the blue waves, so it rises when they rise
+   - rock: tilts back and forth, a little ahead of the bob (like leaning into a wave)
+   - sailing left/right toward the cursor is done in js/fall.js */
+.fall-scene .boat {
+  animation:
+    boat-bob   3s  ease-in-out infinite alternate,
+    boat-rock  5s  ease-in-out infinite alternate;   /* slower, gentle tilt */
+  animation-delay: 0s, -0.75s;         /* rock starts a bit ahead of the bob */
+  transform-origin: 56% 60%;           /* rocks around the hull, not the top of the image */
+}
+
+@keyframes boat-bob   { from { top: 10.6%; }   to { top: 9.4%; } }
+/* The boat image is drawn leaning ~10deg to the LEFT, so "level" is +10deg.
+   Rocking from 4deg to 16deg = about 6deg left of level to 6deg right of level. */
+@keyframes boat-rock  { from { rotate: 4deg; } to { rotate: 16deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fall-scene .waves-back, .fall-scene .waves-front, .fall-scene .boat { animation: none; }
+}

@@ -1,0 +1,56 @@
+/* =========================================================
+   WINTER — hanging foil stars
+   Positions come from the Winter section in Figma (3243 × 2192),
+   turned into % so the scene fills any window:
+     left = x ÷ 3243    top = y ÷ 2192    width = w ÷ 3243
+   ========================================================= */
+
+body.winter {
+  margin: 0;
+  overflow: hidden;
+}
+
+.winter-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000000;
+  touch-action: none;    /* lets you drag with a finger on phones/tablets */
+  user-select: none;     /* no blue text-selection while dragging */
+}
+
+/* the strings: one full-window drawing layer, behind the stars */
+.strings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.strings path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+
+/* the hanging pieces (each PNG has some see-through space around it) */
+.hanging {
+  position: absolute;
+  display: block;        /* no height set, so each piece keeps its shape */
+  will-change: transform;
+}
+
+/* resting spots, from Figma */
+.moon    { left: 5.5%;  top: 37.8%; width: 38.0%; }  /* moon, bottom left   */
+.star-2b { left: -1.4%; top: 18.0%; width: 31.4%; }  /* far left            */
+.star-2  { left: 20.4%; top: 5.8%;  width: 31.4%; }  /* top left            */
+.star-3b { left: 29.9%; top: 47.2%; width: 27.4%; }  /* lowest, long string */
+.star-1b { left: 43.5%; top: 20.6%; width: 27.5%; }  /* middle              */
+.star-3  { left: 57.9%; top: 37.8%; width: 27.4%; }  /* lower right         */
+.star-1  { left: 72.5%; top: 6.7%;  width: 27.5%; }  /* top right           */
+
+/* while you're holding a star it lifts a little */
+.hanging.dragging {
+  scale: 1.06;
+}

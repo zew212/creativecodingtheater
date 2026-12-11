@@ -1,0 +1,30 @@
+/* The area the butterflies fly around in.
+   Put .butterfly-layer inside your summer scene and make it cover it. */
+.butterfly-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* so they don't block clicks on other things */
+  overflow: hidden;
+  z-index: 10;          /* in front of the scenery; change to fit your layers */
+}
+
+.butterfly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70px;          /* butterfly size: change this to make them bigger or smaller */
+}
+
+.butterfly img {
+  width: 300%;
+  display: block;
+}
+
+/* Both wing images sit on top of each other; only one shows at a time */
+.butterfly .wing-closed {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.butterfly.closed .wing-open   { opacity: 0; }
+.butterfly.closed .wing-closed { opacity: 1; }

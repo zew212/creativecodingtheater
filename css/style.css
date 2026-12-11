@@ -1,0 +1,37 @@
+/* =========================================================
+   SHARED — used by every page
+   ========================================================= */
+
+/* The Bookish font (from Figma). Put the font file in the fonts/ folder
+   with one of these names. Until it's there, Georgia is used instead. */
+@font-face {
+  font-family: "Bookish";
+  src: url("../fonts/Bookish-Book.woff2") format("woff2"),
+       url("../fonts/Bookish-Book.woff") format("woff"),
+       url("../fonts/Bookish-Book.otf") format("opentype"),
+       url("../fonts/Bookish-Book.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- "< Home" and "Next >" on the season pages ----------
+   Sizes are in vw (% of window width) so they scale with the page,
+   like the 80px text on the 3243px-wide Figma frames (80 / 3243 = 2.47vw). */
+.nav {
+  position: fixed;
+  z-index: 2000;               /* above every border and scene */
+  font-family: "Bookish", Georgia, "Times New Roman", serif;
+  font-size: clamp(16px, 2.47vw, 48px);
+  color: #ffffff;
+  text-decoration: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55); /* readable on light skies too */
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav:hover {
+  opacity: 0.75;
+}
+.nav-home { left: 2.5%;  bottom: 6.5%; }
+.nav-next { right: 5.7%; bottom: 5.2%; }
+.nav-home:hover { transform: translateX(-4px); }
+.nav-next:hover { transform: translateX(4px); }

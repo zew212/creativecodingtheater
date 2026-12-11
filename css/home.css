@@ -1,0 +1,83 @@
+
+
+body.home {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.home-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+/* strings: one full-window drawing layer, behind the objects */
+.strings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* do we need this? */
+}
+.strings path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+
+/* the hanging objects (each PNG has see-through space around it) */
+.hanging {
+  position: absolute;
+  display: block;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.hanging img { 
+  display: block;
+  width: 100%;
+  pointer-events: none;   /* clicks are checked in js/home.js */
+}
+
+/* resting spots, from Figma */
+.balloon   { left: 15.5%; top: 35.4%; width: 19.4%; }  /* -> spring */
+.star      { left: 25.6%; top: 34.0%; width: 31.4%; }  /* -> winter */
+.butterfly { left: 49.6%; top: 41.9%; width: 16.0%; }  /* -> summer */
+.boat      { left: 52.6%; top: 27.2%; width: 42.8%; }  /* -> fall   */
+
+/* the frame: glued to the window edges, stretches with the window,
+   clicks pass through it to the objects underneath */
+.home-frame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 10;
+}
+
+
+/* Positioned at 52.6% across, 66% down).
+   Shows when the page opens, then fades out by itself.
+   "pointer-events: none" means it can't be clicked or get in the way. */
+.home-hint {
+  position: fixed;
+  left: 52.6%;
+  top: 66%;
+  translate: -50% 0;
+  margin: 0;
+  z-index: 20;                 /* above the frame */
+  white-space: nowrap;
+  font-family: "Bookish", Georgia, "Times New Roman", serif;
+  font-size: clamp(16px, 2.47vw, 48px);
+  color: #ffffff;
+  pointer-events: none;
+  /* stay for 4s, then fade out over 1.5s and stay hidden */
+  animation: hint-fade 1.5s ease 4s forwards;
+}
+@keyframes hint-fade {
+  to { opacity: 0; }
+}

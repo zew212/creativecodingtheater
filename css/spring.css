@@ -1,0 +1,118 @@
+/* =========================================================
+   SPRING
+   Every position below comes from the Spring section in Figma
+   (3243 × 2192), turned into % so the scene fills any window:
+     left  = x ÷ 3243     top    = y ÷ 2192
+     width = w ÷ 3243     height = h ÷ 2192
+   ========================================================= */
+
+body.spring {
+  margin: 0;
+  overflow: hidden;
+}
+
+/* the scene fills the whole window, sky color from Figma */
+.spring-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #ccf5fc;
+}
+
+.spring-scene img {
+  position: absolute;
+  display: block;        /* clouds + balloon keep their shape (no height set) */
+}
+
+/* ---------- back clouds ---------- */
+.cloud-big  { left: 61.8%; top: -0.8%; width: 45.3%; }
+.cloud-left { left: -4.5%; top: 1.4%;  width: 40.7%; }
+
+/* ---------- hills ----------
+   These stretch (object-fit: fill) so they always reach
+   the bottom and both sides, whatever shape the window is. */
+.hills-back {
+  left: 0;
+  width: 100%;
+  top: 41.9%;
+  height: 58.1%;
+  object-fit: fill;
+}
+.hills-front {
+  left: -15.4%;
+  width: 130.3%;
+  top: -0.8%;
+  height: 100.8%;
+  object-fit: fill;
+}
+
+/*  front: small clouds + balloon  */
+.cloud-small-right { left: 49.0%; top: 24.6%; width: 29.7%; }
+.balloon           { left: 36.1%; top: 14.9%; width: 26.0%; }
+.cloud-small-left  { left: 21.3%; top: 14.9%; width: 26.4%; }
+
+
+/* =========================================================
+   BALLOON DRIFT
+   Three slow animations run at once, each with its own timing.
+   Because 47s, 13s and 7s never line up, the path keeps changing,
+   so the balloon looks like it's wandering, not looping.
+   ========================================================= */
+.balloon {
+  animation:
+    balloon-side-to-side 47s ease-in-out infinite alternate,
+    balloon-up-and-down  13s ease-in-out infinite alternate,
+    balloon-sway          7s ease-in-out infinite alternate;
+  /* negative delays = start partway through, so it begins near its Figma spot */
+  animation-delay: -23.5s, -11s, -3.5s;
+  transform-origin: 50% 0%;   /* sways from the top, like it's hanging in the air */
+}
+
+/* left ↔ right across the sky (vw = % of window width) */
+@keyframes balloon-side-to-side {
+  from { translate: -25vw 0; }
+  to   { translate: 25vw 0; }
+}
+
+/* a little higher ↔ a little lower (stays above the hills) */
+@keyframes balloon-up-and-down {
+  from { top: 3%; }
+  to   { top: 17%; }
+}
+
+/* tiny tilt back and forth */
+@keyframes balloon-sway {
+  from { rotate: -3deg; }
+  to   { rotate: 3deg; }
+}
+
+/* if someone's computer is set to "reduce motion", keep it still */
+@media (prefers-reduced-motion: reduce) {
+  .balloon { animation: none; }
+}
+
+
+/* =========================================================
+   CLOUDS MOVING ACROSS THE SKY
+   Each cloud slides from just off the left edge to just off the
+   right edge, then starts over. --w is the cloud's width, so it
+   fully leaves the screen before coming back.
+   Back clouds are slower than front clouds, so they feel farther away.
+   The negative delays make each cloud start at its Figma spot.
+   ========================================================= */
+@keyframes cloud-across {
+  from { left: calc(-1 * var(--w)); }
+  to   { left: 100%; }
+}
+
+/* back (slow) */
+.cloud-big  { --w: 45.3%; animation: cloud-across 180s linear infinite -132.7s; }
+.cloud-left { --w: 40.7%; animation: cloud-across 160s linear infinite -41.2s; }
+
+/* front (a bit faster) */
+.cloud-small-right { --w: 29.7%; animation: cloud-across 100s linear infinite -60.7s; }
+.cloud-small-left  { --w: 26.4%; animation: cloud-across 120s linear infinite -45.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-big, .cloud-left, .cloud-small-right, .cloud-small-left { animation: none; }
+}

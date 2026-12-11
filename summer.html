@@ -9,32 +9,8 @@
 </head>
 <body class="summer">
     <main class="theater">
-        <div class="stage">
-            <!-- BACK (shared) -->
-            <div class="sky"></div>
-            <div class="stars"></div>
-            <div class="sun" data-interactive></div>
-            <div class="moon">
-                <div class="eye"><div class="pupil"></div></div>
-                <div class="eye"><div class="pupil"></div></div>
-            </div>
-
-            <!-- MIDDLE: summer scenery — placeholders -->
-            <div class="balloon" data-interactive>
-                <div class="envelope"></div>
-                <div class="basket"></div>
-            </div>
-            <div class="beam"></div>
-            <div class="lighthouse"></div>
-
-            <!-- paper sea: three wave strips that bob -->
-            <div class="wave wave-back"></div>
-            <div class="boat" data-interactive>
-                <div class="sail"></div>
-                <div class="hull"></div>
-            </div>
-            <div class="wave wave-mid"></div>
-            <div class="wave wave-front"></div>
+            <!-- butterflies fly around in here (js/summer.js) -->
+            <div class="butterfly-layer"></div>
         </div>
 
         <div class="curtain curtain-left"></div>
@@ -42,7 +18,9 @@
         <div class="valance"></div>
     </main>
 
-    <button class="ticket" id="back">← lobby</button>
+    <!-- navigation (styles in css/style.css) -->
+    <a class="nav nav-home" href="index.html">&lt; Home</a>
+    <a class="nav nav-next" href="fall.html">Next &gt;</a>
 
     <script src="js/theater.js"></script>
     <script src="js/summer.js"></script>

@@ -5,47 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seasons Theater</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
-    <main class="lobby">
-        <h1>Seasons Theater</h1>
-        <p>choose a season</p>
+<body class="home">
+    <main class="home-scene">
+        <!-- the strings are drawn here by js/home.js (behind everything) -->
+        <svg class="strings"></svg>
 
-        <!-- THE SHELF: four mini theaters. Hover = curtain twitches, click = zoom in -->
-        <div class="shelf">
-            <a class="mini fall" href="fall.html">
-                <div class="curtain curtain-left"></div>
-                <div class="curtain curtain-right"></div>
-                <div class="label">FALL</div>
-            </a>
-            <a class="mini winter" href="winter.html">
-                <div class="curtain curtain-left"></div>
-                <div class="curtain curtain-right"></div>
-                <div class="label">WINTER</div>
-            </a>
-            <a class="mini spring" href="spring.html">
-                <div class="curtain curtain-left"></div>
-                <div class="curtain curtain-right"></div>
-                <div class="label">SPRING</div>
-            </a>
-            <a class="mini summer" href="summer.html">
-                <div class="curtain curtain-left"></div>
-                <div class="curtain curtain-right"></div>
-                <div class="label">SUMMER</div>
-            </a>
-        </div>
+        <!-- Each object hangs from a string and is a link to its season.
+             data-anchor = where its string is tied at the top (% of the window, x)
+             data-attach = where the string meets the object (fraction of the image) -->
+        <a class="hanging balloon" href="spring.html" aria-label="Spring"
+           data-anchor="24.92" data-attach="0.463 0.415">
+            <img src="assets/home/home-balloon.png" alt="">
+        </a>
+        <a class="hanging star" href="winter.html" aria-label="Winter"
+           data-anchor="41.47" data-attach="0.498 0.520">
+            <img src="assets/home/home-star.png" alt="">
+        </a>
+        <a class="hanging butterfly" href="summer.html" aria-label="Summer"
+           data-anchor="57.48" data-attach="0.529 0.708">
+            <img src="assets/home/home-butterfly.png" alt="">
+        </a>
+        <a class="hanging boat" href="fall.html" aria-label="Fall"
+           data-anchor="74.65" data-attach="0.507 0.441">
+            <img src="assets/home/home-boat.png" alt="">
+        </a>
     </main>
 
-    <script>
-        // Click a mini theater: zoom into it, then open that season's page.
-        document.querySelectorAll(".mini").forEach((mini) => {
-            mini.addEventListener("click", (e) => {
-                e.preventDefault();
-                mini.classList.add("chosen");
-                document.body.classList.add("zooming");
-                setTimeout(() => (location.href = mini.getAttribute("href")), 700);
-            });
-        });
-    </script>
+    <!-- lace + tulle frame, on top of everything, stretches with the window -->
+    <img class="home-frame" src="assets/home/home-frame.png" alt="">
+
+    <!-- instructions: fade away by themselves (css/home.css), can't be clicked -->
+    <p class="home-hint">Click the ornament to choose your scene</p>
+
+    <script src="js/home.js"></script>
 </body>
 </html>

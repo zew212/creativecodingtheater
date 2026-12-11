@@ -8,42 +8,21 @@
     <link rel="stylesheet" href="css/fall.css">
 </head>
 <body class="fall">
-    <main class="theater">
-        <div class="stage">
-            <!-- BACK: sky, stars, sun, moon (shared, controlled by theater.js) -->
-            <div class="sky"></div>
-            <div class="stars"></div>
-            <div class="sun" data-interactive></div>
-            <div class="moon">
-                <div class="eye"><div class="pupil"></div></div>
-                <div class="eye"><div class="pupil"></div></div>
-            </div>
-
-            <!-- MIDDLE: fall scenery — swap these placeholder shapes for your drawings -->
-            <div class="hill hill-back"></div>
-            <div class="hill hill-mid"></div>
-            <div class="tree" data-interactive>
-                <div class="trunk"></div>
-                <div class="canopy"></div>
-            </div>
-            <div class="hill hill-front"></div>
-            <div class="pumpkin" data-interactive>
-                <div class="face">▲ ▲<br>◡</div>
-            </div>
-
-            <!-- FRONT -->
-            <div class="floor"></div>
-        </div>
-
-        <!-- CURTAINS (shared) -->
-        <div class="curtain curtain-left"></div>
-        <div class="curtain curtain-right"></div>
-        <div class="valance"></div>
+    <!-- The whole fall scene. Layers go back to front, same as Figma. -->
+    <main class="fall-scene">
+        <img class="sky"         src="assets/fall/fall-sky-2.jpg"         alt="">
+        <img class="waves-back"  src="assets/fall/fall-waves-back.png"  alt="">
+        <img class="boat"        src="assets/fall/fall-boat.png"        alt="">
+        <img class="waves-front" src="assets/fall/fall-waves-front.png" alt="">
     </main>
 
-    <button class="ticket" id="back">← lobby</button>
+    <!-- paper border: stuck to the window edges, stretches with the window -->
+    <img class="border" src="assets/fall/fallBorder.png" alt="">
 
-    <script src="js/theater.js"></script>
+    <!-- navigation (styles in css/style.css) -->
+    <a class="nav nav-home" href="index.html">&lt; Home</a>
+    <a class="nav nav-next" href="winter.html">Next &gt;</a>
+
     <script src="js/fall.js"></script>
 </body>
 </html>

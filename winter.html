@@ -3,52 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Winter · Seasons Theater</title>
+    <title>Winter</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/winter.css">
 </head>
 <body class="winter">
-    <main class="theater">
-        <div class="stage">
-            <!-- BACK (shared) -->
-            <div class="sky"></div>
-            <div class="stars"></div>
-            <div class="sun" data-interactive></div>
-            <div class="moon">
-                <div class="eye"><div class="pupil"></div></div>
-                <div class="eye"><div class="pupil"></div></div>
-            </div>
+    <main class="winter-scene">
+        <!-- the strings are drawn here by js/winter.js (behind everything) -->
+        <svg class="strings"></svg>
 
-            <!-- MIDDLE: winter scenery — placeholders -->
-            <div class="snowbank snowbank-back"></div>
-            <div class="pine" style="left: 6%;"></div>
-            <div class="pine" style="left: 12%; height: 34%;"></div>
-            <div class="pine" style="left: 84%;"></div>
-            <div class="cabin" data-interactive>
-                <div class="roof"></div>
-                <div class="window w1"></div>
-                <div class="window w2"></div>
-            </div>
-            <div class="snowbank snowbank-front"></div>
-            <div class="snowman" data-interactive>
-                <div class="hat"></div>
-                <div class="ball head"></div>
-                <div class="ball middle"></div>
-                <div class="ball base"></div>
-            </div>
-
-            <!-- FRONT -->
-            <div class="floor"></div>
-        </div>
-
-        <div class="curtain curtain-left"></div>
-        <div class="curtain curtain-right"></div>
-        <div class="valance"></div>
+        <!-- Everything with class "hanging" hangs from a string.
+             data-anchor = where its string is tied at the top (% of the window)
+             data-attach = where the string meets the piece (fraction of the image) -->
+        <img class="hanging moon"     src="assets/winter/winter-moon.png"   alt=""
+             data-anchor="24.42 0.55" data-attach="0.456 0.275">
+        <img class="hanging star-2b"  src="assets/winter/winter-star-2.png" alt=""
+             data-anchor="14.37 -1.55" data-attach="0.500 0.433">
+        <img class="hanging star-2"   src="assets/winter/winter-star-2.png" alt=""
+             data-anchor="36.57 0.82" data-attach="0.485 0.536">
+        <img class="hanging star-3b"  src="assets/winter/winter-star-3.png" alt=""
+             data-anchor="43.05 1.51" data-attach="0.465 0.276">
+        <img class="hanging star-1b"  src="assets/winter/winter-star-1.png" alt=""
+             data-anchor="57.17 0.36" data-attach="0.510 0.440">
+        <img class="hanging star-3"   src="assets/winter/winter-star-3.png" alt=""
+             data-anchor="70.61 0.55" data-attach="0.458 0.241">
+        <img class="hanging star-1"   src="assets/winter/winter-star-1.png" alt=""
+             data-anchor="84.61 0.36" data-attach="0.465 0.516">
     </main>
 
-    <button class="ticket" id="back">← lobby</button>
+    <!-- navigation (styles in css/style.css) -->
+    <a class="nav nav-home" href="index.html">&lt; Home</a>
+    <a class="nav nav-next" href="spring.html">Next &gt;</a>
 
-    <script src="js/theater.js"></script>
     <script src="js/winter.js"></script>
 </body>
 </html>
